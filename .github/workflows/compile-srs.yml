@@ -18,7 +18,7 @@ jobs:
 
       - name: Convert rules.txt to rules.json
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           import json, ipaddress
 
           domains = []
@@ -44,7 +44,7 @@ jobs:
           data = {"version": 2, "rules": [rule] if rule else []}
           with open("rules.json", "w", encoding="utf-8") as out:
               json.dump(data, out, indent=2, ensure_ascii=False)
-          '
+          EOF
 
       - name: Install sing-box
         run: |
