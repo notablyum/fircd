@@ -46,12 +46,8 @@ jobs:
               json.dump(data, out, indent=2, ensure_ascii=False)
           EOF
 
-      - name: Install sing-box
-        run: |
-          VERSION=$(curl -s https://github.com | grep -Po '"tag_name": "v\K[^"]*')
-          wget -q "https://github.com{VERSION}/sing-box-${VERSION}-linux-amd64.tar.gz"
-          tar -xzf "sing-box-${VERSION}-linux-amd64.tar.gz"
-          sudo mv "sing-box-${VERSION}-linux-amd64/sing-box" /usr/local/bin/
+      - name: Setup sing-box
+        uses: SagerNet/setup-sing-box@v1
 
       - name: Compile rules.srs
         run: sing-box rule-set compile rules.json -o rules.srs
