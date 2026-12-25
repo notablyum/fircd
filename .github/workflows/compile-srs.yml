@@ -16,11 +16,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install sing-box
-        run: brew install sing-box
-
       - name: Compile rules.json to rules.srs
-        run: sing-box rule-set compile rules.json -o rules.srs
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/work" -w /work ghcr.io/sagernet/sing-box:latest rule-set compile rules.json -o rules.srs
 
       - name: Commit and push rules.srs
         run: |
